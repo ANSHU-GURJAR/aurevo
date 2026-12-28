@@ -1,310 +1,143 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AUREVO | Out of Office. Into Extraordinary.</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21150f">
+<title>AUREVO — Out of Office. Into Extraordinary.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#f7f2e9;--ink:#0e0e0d;--ocean:#0d5c75;--sand:#e4d5bd;--sun:#e8793a;--leaf:#4f6b4a}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--ivory);color:var(--ink);font:400 15px/1.6 Manrope,sans-serif;overflow-x:hidden}
-h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.05}
-h1{font-size:clamp(3.4rem,10vw,8rem)}h2{font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:1.5rem}h3{font-size:2rem}
-a{color:inherit;text-decoration:none}
-header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:.4s}
-header.solid,header.open{background:#0e0e0df2}
-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 4vw}
-.logo{font:500 1.6rem 'Cormorant Garamond',serif;letter-spacing:.35em}.logo b{color:var(--sun)}
-.links,.side{display:flex;gap:1.6rem;align-items:center}
-.links a:hover,.side a:not(.btn):hover{color:var(--sun)}
-#burger{display:none;background:none;border:0;color:inherit;font-size:1.8rem}
-.btn{display:inline-block;border:1px solid transparent;border-radius:99px;padding:.75rem 1.4rem;font:700 .75rem Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;background:var(--ink);color:#fff;transition:.3s}
-.btn:hover{transform:translateY(-2px)}.sun{background:var(--sun)}.line{background:none;color:inherit;border-color:currentColor}
-.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:8rem 5vw 1.5rem}
-.small{min-height:62vh;justify-content:flex-end;padding-bottom:3rem}
-.bg{position:absolute;inset:-5% 0;background-size:cover;background-position:center;animation:zoom 1.4s ease}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,#000a,#0002)}
-.hero>div:not(.bg):not(.shade){position:relative}
-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#traveller{position:absolute;bottom:0;right:16%;height:75%;pointer-events:none}
-.eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sun);margin-bottom:.6rem}
-.row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
-.thumbs{display:flex;gap:.8rem;overflow-x:auto;padding:.8rem 0;align-self:flex-end;max-width:100%}
-.thumb{flex:0 0 7.5rem;background:#ffffff26;border:1px solid #fff5;border-radius:1rem;padding:.35rem;color:#fff;backdrop-filter:blur(8px);cursor:pointer;animation:float 4s ease-in-out infinite}
-.thumb.on{border-color:var(--sun)}.thumb .ph{height:5.5rem;border-radius:.7rem}
-.wrap{max-width:1200px;margin:auto;padding:5rem 5vw}.narrow{max-width:760px}
-.grid{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-.card{position:relative;background:#fff;border-radius:1.5rem;overflow:hidden;box-shadow:0 12px 35px #0001;transition:transform .2s}
-.card .body{padding:1.4rem}.card .ph{aspect-ratio:4/5;transition:transform .9s}.card:hover .ph{transform:scale(1.08)}
-.card .body{position:relative;background:#fff}
-.heart{position:absolute;top:1rem;right:1rem;z-index:2;border:0;border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.3rem;background:#fff;cursor:pointer;color:var(--sun)}
-.ph{background-size:cover;background-position:center}
-.box{background:#fff;border-radius:1.5rem;padding:1.6rem;box-shadow:0 10px 30px #0001}
-.item{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--sand);padding:1.1rem 0}
-.dark{background:var(--ink);color:var(--ivory)}.dark .item:hover{color:var(--sun);padding-left:1rem;transition:.3s}
-.split{display:grid;gap:3rem;align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));margin-bottom:4rem}
-.tall{aspect-ratio:4/5;border-radius:99rem 99rem 1rem 1rem}.wide{aspect-ratio:4/3;border-radius:1.5rem}
-label{display:block;margin-bottom:1rem}
-input,select,textarea{width:100%;padding:.85rem;border:1px solid var(--sand);border-radius:.7rem;font:inherit;background:#fff;margin-top:.3rem}
-.error{color:#b3261e;margin:.8rem 0}
-.reveal{opacity:0;transform:translateY(45px);transition:.8s ease}.reveal.in{opacity:1;transform:none}
-#zoom{position:fixed;inset:0;z-index:30;background:#000e center/contain no-repeat;cursor:zoom-out;display:none}
-footer{text-align:center;padding:3.5rem 5vw}
-@keyframes zoom{from{opacity:.2;transform:scale(1.12)}}
-@keyframes float{50%{transform:translateY(-7px)}}
-@media(max-width:900px){
- #burger{display:block}.links,.side{display:none}
- header.open nav{flex-wrap:wrap}header.open .links,header.open .side{display:flex;flex-direction:column;width:100%}
- #traveller{height:45%;right:0;opacity:.6}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
+:root{--ink:#171714;--cream:#f5efe4;--orange:#e87537;--muted:#c9bca9;--ocean:#0d6274}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#21160f;color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
+.room{position:relative;min-height:100svh;overflow:hidden;background:linear-gradient(180deg,#5b3423 0%,#241810 68%,#140e0a 100%);isolation:isolate}
+.window{position:absolute;inset:0 0 auto;height:49%;overflow:hidden;background:linear-gradient(180deg,#f4a66e 0%,#e77d53 34%,#e9b47e 68%,#f5d6a5 100%);box-shadow:0 15px 35px #0008}
+.window:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#321b15aa,transparent 22%,transparent 75%,#4b2b1c99),radial-gradient(ellipse at 70% 62%,#fff2bd 0 3%,#ffcc85 4% 8%,transparent 30%)}
+.window:after{content:"";position:absolute;left:0;right:0;bottom:0;height:25%;background:linear-gradient(180deg,#21616a,#16434b 52%,#112c31);clip-path:polygon(0 28%,10% 35%,20% 25%,34% 43%,49% 29%,62% 40%,77% 23%,90% 35%,100% 20%,100% 100%,0 100%)}
+.sun-glow{position:absolute;width:140px;height:140px;border-radius:50%;background:#ffdfa0;filter:blur(2px);right:19%;bottom:13%;box-shadow:0 0 80px 35px #ffd28a88}
+.window-frame{position:absolute;inset:0;border:14px solid #3a2117;border-bottom-width:22px;box-shadow:inset 0 0 0 3px #956344}
+.window-frame:before{content:"";position:absolute;left:68%;top:0;bottom:0;width:12px;background:#4a2a1c;box-shadow:0 0 0 2px #9b6947}
+.window-frame:after{content:"";position:absolute;left:0;right:0;top:78%;height:12px;background:#4a2a1c}
+.ceiling{position:absolute;top:0;left:0;right:0;height:60px;background:repeating-linear-gradient(90deg,#4a2b1b 0 65px,#382116 66px 72px);z-index:2;box-shadow:0 8px 20px #0008}
+.lamp{position:absolute;z-index:4;top:46px;left:12%;width:70px;height:95px;filter:drop-shadow(0 15px 18px #0008)}
+.lamp:before{content:"";position:absolute;left:33px;top:-45px;height:55px;width:3px;background:#24140e}
+.lamp:after{content:"";position:absolute;left:0;top:0;width:70px;height:54px;background:linear-gradient(90deg,#9a582b,#e4a15c,#8a4b27);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);border-radius:8px 8px 22px 22px}
+.desk{position:absolute;z-index:3;bottom:0;left:-4%;width:108%;height:25%;background:repeating-linear-gradient(4deg,#3b2115 0 7px,#583321 8px 12px,#2b180f 13px 17px);box-shadow:0 -12px 35px #0009,inset 0 9px 15px #a66a3b44;transform:perspective(600px) rotateX(2deg)}
+.desk:before{content:"";position:absolute;top:0;left:0;right:0;height:13px;background:linear-gradient(#9b6039,#4b2a19)}
+.plant{position:absolute;z-index:3;bottom:20%;left:3%;width:95px;height:190px;opacity:.9}
+.plant:before{content:"";position:absolute;bottom:0;left:34px;width:32px;height:45px;background:#70452a;border-radius:4px 4px 12px 12px}
+.plant i{position:absolute;bottom:35px;left:47px;width:12px;height:95px;background:#304b2d;transform-origin:bottom;border-radius:100% 0;transform:rotate(-25deg)}
+.plant i:nth-child(2){transform:rotate(30deg);height:120px}.plant i:nth-child(3){transform:rotate(-55deg);height:80px}.plant i:nth-child(4){transform:rotate(60deg);height:92px}
+.laptop{position:absolute;z-index:5;left:50%;top:52%;width:min(76vw,1000px);transform:translate(-50%,-42%);filter:drop-shadow(0 28px 22px #0009)}
+.screen-shell{position:relative;padding:12px 12px 15px;background:linear-gradient(135deg,#b9b9b3,#33332f 18%,#111 48%,#686861 90%);border-radius:18px 18px 8px 8px;box-shadow:inset 0 1px 2px #fff8}
+.screen-shell:before{content:"";position:absolute;top:5px;left:50%;width:5px;height:5px;background:#383833;border-radius:50%;z-index:8}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e9e1d3;border-radius:6px;color:#171714}
+.base{height:16px;margin:0 -4.5%;background:linear-gradient(#aaa9a2,#4a4a47 35%,#191918 85%);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);border-radius:0 0 20px 20px;position:relative}
+.base:after{content:"";position:absolute;left:42%;top:0;width:16%;height:4px;background:#777;border-radius:0 0 8px 8px}
+.site-top{position:absolute;z-index:10;top:0;left:0;right:0;height:12%;display:flex;align-items:center;justify-content:space-between;padding:0 4%;font-size:clamp(7px,.8vw,12px);letter-spacing:.16em;background:#f5efe4e8}
+.site-logo{font-family:"Playfair Display",serif;font-size:clamp(12px,1.7vw,24px);letter-spacing:.3em}
+.site-nav{display:flex;gap:2em;font-size:.75em;letter-spacing:.08em}
+.screen-scene{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;overflow:hidden}
+.screen-scene.active{opacity:1}
+.scene-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.scene-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f4eee5ed 0%,#f4eee5b8 42%,transparent 75%)}
+.scene-copy{position:absolute;z-index:3;left:6%;top:23%;width:43%;color:#191a18}
+.kicker{font-size:clamp(6px,.72vw,10px);letter-spacing:.25em;text-transform:uppercase;color:#d86f3a;font-weight:700}
+.scene-copy h1{font:500 clamp(26px,5vw,68px)/.88 "Playfair Display",serif;letter-spacing:-.055em;margin:.2em 0}
+.scene-copy p{font-size:clamp(7px,.9vw,13px);max-width:28em;line-height:1.5}
+.screen-cta{display:inline-block;background:#e87537;color:#fff;padding:.8em 1.4em;border-radius:30px;font-size:clamp(6px,.72vw,10px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:1em}
+.hero-person{position:absolute;z-index:2;right:10%;bottom:-2%;height:90%;width:34%;animation:idle 3.2s ease-in-out infinite;transform-origin:50% 85%}
+.person-svg{width:100%;height:100%;overflow:visible}
+.scene-phuket .scene-bg{background-image:linear-gradient(90deg,#f5eee2 0%,transparent 55%),url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=85')}
+.scene-zermatt .scene-bg{background-image:linear-gradient(90deg,#f5eee2 0%,transparent 55%),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=85')}
+.scene-maldives .scene-bg{background-image:linear-gradient(90deg,#f5eee2 0%,transparent 55%),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1600&q=85')}
+.scene-home .scene-bg{background-image:linear-gradient(90deg,#f5eee2 0%,#f5eee2c9 45%,transparent 80%),url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=85')}
+.fall-person{animation:fall 2.2s cubic-bezier(.6,0,.8,.2) both}
+.scene-phuket .hero-person{right:4%;height:86%;animation:chairDrop 4s ease-in-out infinite}
+.scene-zermatt .hero-person{right:3%;height:83%;animation:sofaDrop 4.2s ease-in-out infinite}
+.scene-maldives .hero-person{right:7%;height:85%;animation:waterDrop 3.6s ease-in-out infinite}
+.splash{position:absolute;z-index:4;right:12%;bottom:8%;width:30%;height:25%;opacity:0;pointer-events:none}
+.scene-maldives .splash{animation:splash 3.6s ease-in-out infinite}
+.splash:before,.splash:after{content:"";position:absolute;inset:15% 8%;border:3px solid #fff;border-radius:50%;transform:scaleX(1.5) rotate(-8deg)}
+.splash:after{inset:0 20% 25%;border-color:#d6faff;transform:scaleX(.9) rotate(18deg)}
+.scene-indicator{position:absolute;z-index:9;right:4%;bottom:5%;display:flex;gap:7px}
+.scene-indicator button{width:7px;height:7px;border:0;border-radius:50%;background:#fff9;padding:0}
+.scene-indicator button.active{background:#e87537;transform:scale(1.5)}
+.laptop-caption{position:absolute;z-index:6;bottom:3.5%;left:50%;transform:translateX(-50%);color:#f6e8d8;font-size:10px;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 6px #000}
+.section{background:var(--cream);padding:100px max(6vw,24px);position:relative}
+.section.dark{background:#191a17;color:var(--cream)}
+.section-head{max-width:780px;margin:0 auto 48px;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--orange);font-weight:700}
+h2{font:500 clamp(36px,6vw,76px)/.98 "Playfair Display",serif;letter-spacing:-.04em;margin:15px 0}
+.lead{color:#766e62;max-width:560px;margin:0 auto}
+.destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1200px;margin:auto}
+.destination{position:relative;min-height:440px;overflow:hidden;color:white;background:#234;border-radius:2px}
+.destination img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.destination:hover img{transform:scale(1.07)}
+.destination:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#0009)}
+.destination-info{position:absolute;z-index:2;left:26px;right:26px;bottom:26px}
+.destination-info small{letter-spacing:.2em;text-transform:uppercase}.destination-info h3{font:500 38px "Playfair Display";margin:6px 0}
+.text-link{display:inline-block;margin-top:12px;border-bottom:1px solid #fff;padding-bottom:4px;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.experience{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center;max-width:1100px;margin:auto}
+.experience img{width:100%;height:520px;object-fit:cover}
+.experience p{color:#bdb5a8;max-width:420px;line-height:1.8}
+.btn{display:inline-block;background:var(--orange);color:white;padding:14px 22px;border:0;border-radius:99px;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:700;cursor:pointer;margin-top:20px}
+footer{background:#100f0d;color:#cfc4b4;text-align:center;padding:55px 20px}footer .site-logo{font-size:25px;color:#fff}
+.modal{position:fixed;inset:0;background:#000b;z-index:50;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-card{background:#f5efe4;padding:30px;max-width:460px;width:100%;position:relative}.modal-card input,.modal-card select{display:block;width:100%;padding:12px;margin:8px 0 16px;border:1px solid #c9bca9;background:#fff}.close{position:absolute;right:16px;top:12px;border:0;background:none;font-size:24px;cursor:pointer}
+@keyframes idle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes chairDrop{0%,12%{transform:translate(0,0) rotate(0)}25%{transform:translate(-15px,22px) rotate(20deg)}38%,72%{transform:translate(-18px,42px) rotate(78deg)}88%,100%{transform:translate(0,0) rotate(0)}}
+@keyframes sofaDrop{0%,10%{transform:translate(0,0) rotate(0)}28%{transform:translate(-22px,28px) rotate(28deg)}45%,75%{transform:translate(-18px,48px) rotate(72deg)}92%,100%{transform:translate(0,0) rotate(0)}}
+@keyframes waterDrop{0%,10%{transform:translateY(0) rotate(0)}28%{transform:translate(10px,45px) rotate(25deg)}42%{transform:translate(10px,150px) rotate(95deg);opacity:1}48%,70%{transform:translate(0,130px) rotate(180deg);opacity:.15}88%,100%{transform:translateY(0) rotate(0);opacity:1}}
+@keyframes splash{0%,38%,78%,100%{opacity:0;transform:scale(.3)}48%{opacity:1;transform:scale(1.2)}60%{opacity:.6;transform:scale(1)}}
+@media(max-width:760px){.laptop{width:94vw;top:51%;transform:translate(-50%,-35%)}.screen-shell{padding:6px 6px 9px;border-radius:10px 10px 4px 4px}.base{height:9px}.site-nav{gap:.7em}.scene-copy{top:25%;width:48%;left:5%}.scene-copy h1{font-size:clamp(23px,7vw,42px)}.hero-person{right:2%;width:43%;height:82%}.scene-phuket .hero-person,.scene-zermatt .hero-person,.scene-maldives .hero-person{width:45%}.window{height:45%}.desk{height:27%}.plant{transform:scale(.65);transform-origin:bottom left;left:-5%}.destinations{grid-template-columns:1fr 1fr}.destination{min-height:300px}.experience{grid-template-columns:1fr}.experience img{height:340px}.site-nav a:nth-child(n+3){display:none}.laptop-caption{font-size:7px}}
+@media(max-width:460px){.destinations{grid-template-columns:1fr}.destination{min-height:390px}.laptop{width:98vw;top:48%}.screen-copy p{display:none}.site-nav{display:none}.scene-copy p{max-width:18em}.scene-copy h1{font-size:24px}.laptop-caption{bottom:5%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style></head>
 <body>
-<header><nav>
- <a class="logo" href="#/">AUREVO<b>.</b></a>
- <div class="links"><a href="#/discover">Discover</a><a href="#/destinations">Destinations</a><a href="#/experiences">Experiences</a><a href="#/about">About Us</a></div>
- <div class="side"><a href="#/trips">My Trips</a><a href="#/contact">Contact</a><a class="btn sun" href="#/booking">Book Now</a></div>
- <button id="burger" aria-label="Menu">☰</button>
-</nav></header>
-<main id="app"></main>
-<div id="zoom"></div>
-<footer class="dark"><p class="logo">AUREVO</p><p>Out of Office. Into Extraordinary.</p><p><small>Demo website. Prices and bookings are illustrative.</small></p></footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<main>
+<section class="room" aria-label="AUREVO cinematic laptop introduction">
+ <div class="window"><div class="sun-glow"></div><div class="window-frame"></div></div><div class="ceiling"></div><div class="lamp"></div>
+ <div class="plant"><i></i><i></i><i></i><i></i></div><div class="desk"></div>
+ <div class="laptop">
+  <div class="screen-shell"><div class="screen">
+   <div class="site-top"><a class="site-logo" href="#">AUREVO</a><div class="site-nav"><a href="#destinations">DESTINATIONS</a><a href="#experiences">EXPERIENCES</a><a href="#about">OUR WORLD</a><a href="#book">PLAN A TRIP ↗</a></div></div>
+   <article class="screen-scene scene-home active" data-scene="0"><div class="scene-bg"></div><div class="scene-copy"><div class="kicker">AUREVO JOURNAL · 001</div><h1>Out of<br>Office.</h1><p>Escape the ordinary. Find your somewhere extraordinary.</p><a class="screen-cta" href="#destinations">Discover the world</a></div>
+    <svg class="hero-person person-svg" viewBox="0 0 260 430" aria-label="Illustrated traveller"><g stroke="#181818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path fill="#eee9df" d="M94 155 Q130 133 163 158 L185 292 78 292Z"/><path fill="#222" d="M90 166L66 279 97 291 125 208 148 292 182 282 160 165Z"/><path fill="#eee9df" d="M91 170L54 220 26 200 64 150Q82 135 102 151Z"/><path fill="#eee9df" d="M159 166L198 218 225 192 184 145Q167 134 151 151Z"/><circle cx="130" cy="105" r="43" fill="#d5c8b6"/><path fill="#222" d="M88 101Q88 50 136 58Q175 60 172 108L158 91 115 88 94 116Z"/><path fill="none" d="M116 111h1m28 0h1M119 130q12 9 23 0"/><path fill="#eee9df" d="M82 289L75 377 111 377 128 294M145 292L151 378 187 378 174 286Z"/><path fill="#222" d="M72 373h44l9 22H64ZM150 373h38l19 22h-57Z"/></g></svg>
+   </article>
+   <article class="screen-scene scene-phuket" data-scene="1"><div class="scene-bg"></div><div class="scene-copy"><div class="kicker">THAILAND · THE ANDAMAN</div><h1>Phuket.</h1><p>Salt in the air. Nothing on the agenda. Just the art of doing less.</p><a class="screen-cta" href="#destinations">Explore Phuket</a></div>
+    <svg class="hero-person person-svg" viewBox="0 0 260 430"><g stroke="#181818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path fill="#eee9df" d="M95 155Q130 133 163 158L185 292 78 292Z"/><path fill="#222" d="M90 166L66 279 97 291 125 208 148 292 182 282 160 165Z"/><path fill="#eee9df" d="M91 170L54 220 26 200 64 150Q82 135 102 151Z"/><path fill="#eee9df" d="M159 166L198 218 225 192 184 145Q167 134 151 151Z"/><circle cx="130" cy="105" r="43" fill="#d5c8b6"/><path fill="#222" d="M88 101Q88 50 136 58Q175 60 172 108L158 91 115 88 94 116Z"/><path fill="none" d="M116 111h1m28 0h1m-26 19q12 9 23 0"/><path fill="#eee9df" d="M82 289L75 377 111 377 128 294M145 292L151 378 187 378 174 286Z"/><path fill="#222" d="M72 373h44l9 22H64ZM150 373h38l19 22h-57Z"/></g></svg>
+   </article>
+   <article class="screen-scene scene-zermatt" data-scene="2"><div class="scene-bg"></div><div class="scene-copy"><div class="kicker">SWITZERLAND · THE ALPS</div><h1>Zermatt.</h1><p>High-altitude hideaways. Slow mornings. A softer kind of adventure.</p><a class="screen-cta" href="#destinations">Explore Zermatt</a></div>
+    <svg class="hero-person person-svg" viewBox="0 0 260 430"><g stroke="#181818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path fill="#eee9df" d="M95 155Q130 133 163 158L185 292 78 292Z"/><path fill="#222" d="M90 166L66 279 97 291 125 208 148 292 182 282 160 165Z"/><path fill="#eee9df" d="M91 170L54 220 26 200 64 150Q82 135 102 151Z"/><path fill="#eee9df" d="M159 166L198 218 225 192 184 145Q167 134 151 151Z"/><circle cx="130" cy="105" r="43" fill="#d5c8b6"/><path fill="#222" d="M88 101Q88 50 136 58Q175 60 172 108L158 91 115 88 94 116Z"/><path fill="none" d="M116 111h1m28 0h1m-26 19q12 9 23 0"/><path fill="#eee9df" d="M82 289L75 377 111 377 128 294M145 292L151 378 187 378 174 286Z"/><path fill="#222" d="M72 373h44l9 22H64ZM150 373h38l19 22h-57Z"/></g></svg>
+   </article>
+   <article class="screen-scene scene-maldives" data-scene="3"><div class="scene-bg"></div><div class="scene-copy"><div class="kicker">INDIAN OCEAN · MALDIVES</div><h1>Maldives.</h1><p>Leave the world behind. Let the tide take over.</p><a class="screen-cta" href="#destinations">Explore Maldives</a></div>
+    <svg class="hero-person person-svg" viewBox="0 0 260 430"><g stroke="#181818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path fill="#eee9df" d="M95 155Q130 133 163 158L185 292 78 292Z"/><path fill="#222" d="M90 166L66 279 97 291 125 208 148 292 182 282 160 165Z"/><path fill="#eee9df" d="M91 170L54 220 26 200 64 150Q82 135 102 151Z"/><path fill="#eee9df" d="M159 166L198 218 225 192 184 145Q167 134 151 151Z"/><circle cx="130" cy="105" r="43" fill="#d5c8b6"/><path fill="#222" d="M88 101Q88 50 136 58Q175 60 172 108L158 91 115 88 94 116Z"/><path fill="none" d="M116 111h1m28 0h1m-26 19q12 9 23 0"/><path fill="#eee9df" d="M82 289L75 377 111 377 128 294M145 292L151 378 187 378 174 286Z"/><path fill="#222" d="M72 373h44l9 22H64ZM150 373h38l19 22h-57Z"/></g></svg><div class="splash"></div>
+   </article>
+   <div class="scene-indicator"><button class="active" aria-label="Intro"></button><button aria-label="Phuket"></button><button aria-label="Zermatt"></button><button aria-label="Maldives"></button></div>
+  </div></div><div class="base"></div>
+ </div>
+ <div class="laptop-caption">AUREVO · OUT OF OFFICE. INTO EXTRAORDINARY.</div>
+</section>
+<section class="section" id="destinations"><div class="section-head"><div class="eyebrow">The world, well discovered</div><h2>Somewhere extraordinary<br>is waiting.</h2><p class="lead">Thoughtfully chosen places for the beautifully curious. Find your next escape.</p></div>
+ <div class="destinations">
+  <a class="destination" href="#book"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=85" alt="Maldives overwater villas"><div class="destination-info"><small>Indian Ocean · 6 nights</small><h3>Maldives</h3><span>From $2,890 · Discover ↗</span></div></a>
+  <a class="destination" href="#book"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1000&q=85" alt="Thailand tropical coast"><div class="destination-info"><small>Thailand · 5 nights</small><h3>Phuket</h3><span>From $1,490 · Discover ↗</span></div></a>
+  <a class="destination" href="#book"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=85" alt="Santorini Greece"><div class="destination-info"><small>Greece · 5 nights</small><h3>Santorini</h3><span>From $2,250 · Discover ↗</span></div></a>
+ </div></section>
+<section class="section dark" id="experiences"><div class="experience"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85" alt="Alpine mountain retreat"><div><div class="eyebrow">A different kind of getaway</div><h2>Make room<br>for wonder.</h2><p>From private island hideaways to alpine retreats, every AUREVO journey is designed around the feeling you want to remember.</p><a class="btn" href="#book">Plan your escape</a></div></div></section>
+<section class="section" id="about"><div class="section-head"><div class="eyebrow">The AUREVO point of view</div><h2>Travel beyond<br>the expected.</h2><p class="lead">We believe the best journeys make space for surprise. AUREVO brings extraordinary destinations, thoughtful stays and memorable experiences together.</p></div></section>
+<footer><div class="site-logo">AUREVO</div><p>OUT OF OFFICE. INTO EXTRAORDINARY.</p><small>Curated escapes. Unforgettable stories.</small><br><button class="btn" id="book">Plan a journey</button></footer>
+<div class="modal" id="booking"><div class="modal-card"><button class="close" aria-label="Close">×</button><div class="eyebrow">Your next chapter</div><h2 style="font-size:38px">Plan your escape.</h2><form id="bookingForm"><label>Your name<input name="name" required placeholder="Full name"></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"></label><label>Destination<select name="destination"><option>Maldives</option><option>Phuket</option><option>Zermatt</option><option>Santorini</option></select></label><button class="btn" type="submit">Send enquiry</button><p id="bookingMsg" aria-live="polite"></p></form></div></div>
+</main>
 <script>
-// Photo ka link yahan daal sakte hain, ya "images" folder mein usi naam ki .jpg rakhein
-const PHOTOS = {};
-const url = k => PHOTOS[k] || `images/${k}.jpg`;
-const ph = (k, cls = '') => `<div class="ph ${cls}" style="background-image:url('${url(k)}'),linear-gradient(160deg,#0d5c75,#3c8c97 55%,#e8793a)"></div>`;
-
-const D = [
- ['maldives','Maldives','Maldives',2890,6,'island beach romantic','November to April','Overwater villas above clear lagoons.',['The Lagoon House','Coral Crown Retreat','Azure Atoll Villas'],['Sunset cruise','Reef snorkelling','Sandbank dinner','Overwater spa']],
- ['phuket','Phuket','Thailand',1490,5,'beach adventure','November to April','Limestone bays, warm water and vivid food.',['Andaman Pavilion','The Cliff Residence','Banyan Cove House'],['Yacht day','Old Town food walk','Island hopping','Cooking class']],
- ['bali','Bali','Indonesia',1690,7,'beach romantic adventure','April to October','Jungle sanctuaries, temples and surf.',['Ubud Canopy Estate','Uluwatu Cliff Villas','Rice Field House'],['Temple sunrise','Waterfall trek','Spa ritual','Surf lesson']],
- ['zermatt','Zermatt','Switzerland',3150,5,'mountain adventure','December to April, July to September','A car-free village beneath the Matterhorn.',['Chalet Lumen','The Summit Lodge','Glacier View Suites'],['Gornergrat railway','Guided skiing or hiking','Mountain dining','Thermal spa']],
- ['santorini','Santorini','Greece',2250,5,'island romantic','April to June, September to October','White terraces over a volcanic caldera.',['Caldera White Suites','The Oia Terrace','Blue Dome House'],['Catamaran cruise','Vineyard tasting','Caldera hike','Photo walk']],
- ['switzerland','Switzerland','Switzerland',3480,8,'mountain romantic','June to September','Lakes, peaks and panoramic railways.',['Lakeside Grand','Alpine Belvedere','Meadow Manor'],['Rail journey','Lake steamer','Paragliding','Chocolate atelier']],
- ['dubai','Dubai','United Arab Emirates',1990,4,'city adventure','November to March','Skyline suites and desert evenings.',['Skyline Atelier','Dune Pearl Resort','Marina Crest Hotel'],['Desert safari','Dhow dinner','Observation deck','Gallery tour']]
-].map(([id,name,country,price,nights,tags,best,short,hotels,acts]) => ({id,name,country,price,nights,tags,best,short,hotels,acts}));
-
-const P = [
- {id:'essential',name:'Essential',rate:1,perks:'Boutique stay, breakfast, transfers'},
- {id:'signature',name:'Signature',rate:1.35,perks:'Premium suite, half board, two experiences'},
- {id:'ultimate',name:'Ultimate',rate:1.85,perks:'Top villa, full board, private guide'}
-];
-const X = [['island','Private Island Escapes'],['beach','Luxury Beach Resorts'],['mountain','Mountain Retreats'],['romantic','Romantic Getaways'],['adventure','Adventure Holidays'],['city','Premium City Experiences']];
-
-const $ = s => document.querySelector(s);
-const money = n => '$' + Math.round(n).toLocaleString('en-US');
-const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const mem = {};
-const load = k => { try { return JSON.parse(localStorage.getItem(k)) || mem[k] || []; } catch { return mem[k] || []; } };
-const save = (k, v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const addDays = (s, n) => { const d = new Date(s + 'T00:00'); d.setDate(d.getDate() + n); return iso(d); };
-const find = id => D.find(d => d.id === id) || D[0];
-
-const card = d => `<article class="card reveal">
- <button class="heart" data-save="${d.id}" aria-label="Save">${load('saved').includes(d.id) ? '♥' : '♡'}</button>
- <a href="#/place?d=${d.id}">${ph(d.id)}<div class="body"><p class="eyebrow">${d.country} · ${d.nights} nights</p><h3>${d.name}</h3><p>${d.short}</p>
- <div class="item" style="border:0;align-items:center"><span>From <b>${money(d.price)}</b></span><span class="btn">Explore</span></div></div></a></article>`;
-
-const head = (img, eye, title, extra = '') => `<section class="hero small"><div class="bg ph" style="background-image:url('${url(img)}'),linear-gradient(160deg,#0d5c75,#e8793a)"></div><div class="shade"></div><div><p class="eyebrow">${eye}</p><h1>${title}</h1>${extra}</div></section>`;
-
-function home() {
- return `<section class="hero"><div class="bg" id="heroBg"></div><div class="shade"></div><canvas></canvas>
- <img id="traveller" src="${url('traveller').replace('.jpg','.png')}" alt="" onerror="this.remove()">
- <div id="copy"><p class="eyebrow" id="where"></p><h1>Out of Office.</h1><p>Escape the ordinary. Discover extraordinary places and unforgettable experiences.</p>
- <div class="row"><a class="btn sun" href="#/destinations">Explore Destinations</a><a class="btn line" href="#/booking">Plan Your Escape</a></div></div>
- <div class="thumbs">${D.slice(0,5).map((d,i) => `<button class="thumb" data-hero="${i}" style="animation-delay:${i*.4}s">${ph(d.id)}${d.name}</button>`).join('')}</div></section>
- <section class="wrap" id="discover"><p class="eyebrow">Featured destinations</p><h2>Where will you vanish to?</h2><div class="grid">${D.slice(0,6).map(card).join('')}</div></section>
- <section class="dark"><div class="wrap"><h2>Choose your extraordinary</h2>${X.map(([t,n]) => `<a class="item serif" style="font-size:2rem" href="#/destinations?type=${t}"><span>${n}</span><span>→</span></a>`).join('')}</div></section>
- <section class="wrap split"><div class="reveal">${ph('about','tall')}</div><div class="reveal"><h2>Travel Beyond Expectations.</h2><p>AUREVO brings extraordinary destinations, unforgettable experiences and exceptional journeys together.</p><div class="row"><a class="btn" href="#/about">Our story</a></div></div></section>`;
-}
-function setHero(i) {
- const d = D[i], old = $('#heroBg'), n = old.cloneNode();
- n.className = 'bg ph';
- n.style.backgroundImage = `url('${url(d.id)}'),linear-gradient(${150 + i*25}deg,#0d5c75,#3c8c97 50%,#e8793a)`;
- old.replaceWith(n);
- $('#where').textContent = `${d.name} · ${d.country}`;
- document.querySelectorAll('.thumb').forEach((t,j) => t.classList.toggle('on', i === j));
-}
-
-function destinations(q) {
- const type = q.get('type') || 'all';
- return head('santorini','Discover','Destinations') + `<section class="wrap">
- <div class="row">${[['all','All'],...X].map(([t,n]) => `<a class="btn ${t === type ? '' : 'line'}" href="#/destinations?type=${t}">${n}</a>`).join('')}</div>
- <div class="row" style="margin-bottom:2rem"><input id="search" placeholder="Search destination or country"><select id="sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select></div>
- <div class="grid" id="list"></div></section>`;
-}
-function filter(q) {
- const type = q.get('type') || 'all', s = $('#search').value.toLowerCase(), o = Number($('#sort').value);
- const list = D.filter(d => (type === 'all' || d.tags.includes(type)) && (d.name + d.country).toLowerCase().includes(s)).sort((a,b) => o * (a.price - b.price));
- $('#list').innerHTML = list.map(card).join('') || '<p>No journeys match.</p>';
- reveal();
-}
-
-function place(q) {
- const d = find(q.get('d')), g = [d.id, d.id + '-2', d.id + '-3'];
- return head(d.id, d.country, d.name, `<div class="row"><a class="btn sun" href="#/booking?d=${d.id}">Book this journey</a></div>`) + `
- <section class="wrap split"><div class="reveal"><p class="eyebrow">Overview</p><h2>${d.short}</h2><p><b>Best time:</b> ${d.best}</p><p><b>Duration:</b> ${d.nights} nights</p></div>
- <div class="reveal"><p class="eyebrow">Activities</p>${d.acts.map(a => `<p class="item serif" style="font-size:1.5rem">${a}</p>`).join('')}</div></section>
- <section class="wrap"><h2>Luxury hotels</h2><div class="grid">${d.hotels.map((h,i) => `<div class="reveal">${ph(g[i],'wide')}<h3>${h}</h3></div>`).join('')}</div></section>
- <section class="wrap"><h2>Travel packages</h2><div class="grid">${P.map(p => `<div class="box reveal"><h3>${p.name}</h3><p>${p.perks}</p><p class="row"><b>${money(d.price*p.rate)}</b> per traveller</p><a class="btn" href="#/booking?d=${d.id}&p=${p.id}">Select</a></div>`).join('')}</div></section>
- <section class="wrap"><h2>Gallery</h2><div class="grid">${g.map(k => `<div data-zoom="${k}" style="cursor:zoom-in">${ph(k,'wide')}</div>`).join('')}</div></section>`;
-}
-
-const experiences = () => head('bali','Curated by AUREVO','Experiences') + `<section class="wrap">${X.map(([t,n],i) => `<div class="split reveal">${ph('exp-'+t,'wide')}<div><p class="eyebrow">0${i+1}</p><h2>${n}</h2><a class="btn" href="#/destinations?type=${t}">See journeys</a></div></div>`).join('')}</section>`;
-
-const about = () => head('about','About AUREVO','Travel Beyond Expectations.') + `<section class="wrap"><h2 class="reveal" style="text-align:center">AUREVO brings extraordinary destinations, unforgettable experiences and exceptional journeys together. Discover a world designed for those who seek something beyond ordinary travel.</h2>
- <div class="split">${ph('switzerland','tall reveal')}${ph('maldives-2','tall reveal')}</div><a class="btn sun" href="#/booking">Plan Your Escape</a></section>`;
-
-let B, step, ref;
-const calc = () => {
- const d = find(B.d), p = P.find(x => x.id === B.p) || P[1];
- const nights = Math.round((Date.parse(B.depart) - 0 ? Date.parse(B.back) - Date.parse(B.depart) : 0) / 864e5) || 0;
- return {d, p, nights, total: Math.round(d.price / d.nights * Math.max(nights,0) * p.rate * B.t)};
-};
-function startBooking(q) {
- const d = find(q.get('d')), today = iso(new Date());
- B = {d:d.id, p:q.get('p') || 'signature', depart:addDays(today,30), back:addDays(today,30+d.nights), t:2, name:'', email:'', phone:''};
- step = 1;
- return head(d.id,'Booking','Plan Your Escape') + '<section class="wrap narrow" id="book"></section>';
-}
-const field = (label, key, type = 'text') => `<label>${label}<input name="${key}" type="${type}" value="${esc(B[key])}"></label>`;
-const options = (list, sel) => list.map(([v,n]) => `<option value="${v}" ${v == sel ? 'selected' : ''}>${n}</option>`).join('');
-function drawBooking() {
- const {d,p,nights,total} = calc();
- if (step === 4) return $('#book').innerHTML = `<h2>Request received ✓</h2><p>Thank you, ${esc(B.name)}. Reference: <b>${ref}</b></p><p>Demo only: no payment taken and nothing sent.</p><div class="row"><a class="btn" href="#/trips">View My Trips</a></div>`;
- let body;
- if (step === 1) body = `<label>Destination<select name="d">${options(D.map(x => [x.id,x.name]), B.d)}</select></label>
-  ${field('Departure','depart','date')}${field('Return','back','date')}
-  <label>Travellers<select name="t">${options([1,2,3,4,5,6,7,8].map(n => [n,n]), B.t)}</select></label>
-  <label>Package<select name="p">${options(P.map(x => [x.id, `${x.name}: ${money(d.price*x.rate)} per person for ${d.nights} nights`]), B.p)}</select></label>
-  <h3 id="total">Estimated total: ${money(total)}</h3>`;
- if (step === 2) body = field('Full name','name') + field('Email','email','email') + field('Phone','phone','tel');
- if (step === 3) body = `<div class="box">${[['Destination',d.name],['Package',p.name],['Departure',B.depart],['Return',B.back],['Nights',nights],['Travellers',B.t],['Total',money(total)],['Name',B.name],['Email',B.email],['Phone',B.phone]].map(([k,v]) => `<div class="item"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
- $('#book').innerHTML = `<p class="eyebrow">Step ${step} of 3</p><form id="bookForm" novalidate>${body}<p class="error" role="alert"></p><div class="row">${step > 1 ? '<button type="button" class="btn line" data-back>Back</button>' : ''}<button class="btn sun">${step === 3 ? 'Submit request' : 'Continue'}</button></div></form>`;
-}
-function submitBooking() {
- const fail = m => { $('.error').textContent = m; };
- const {nights,total} = calc();
- if (step === 1 && !(B.depart >= iso(new Date()))) return fail('Choose a departure date from today onwards.');
- if (step === 1 && nights < 2) return fail('Return must be at least 2 nights after departure.');
- if (step === 2 && B.name.trim().length < 2) return fail('Enter your full name.');
- if (step === 2 && !/^\S+@\S+\.\S+$/.test(B.email)) return fail('Enter a valid email.');
- if (step === 2 && B.phone.replace(/\D/g,'').length < 7) return fail('Enter a valid phone number.');
- if (step === 3) { ref = 'AUR-' + Date.now().toString(36).toUpperCase(); save('trips', [{...B, ref, total}, ...load('trips')]); }
- step++; drawBooking();
-}
-
-function trips() {
- const list = load('trips'), saved = D.filter(d => load('saved').includes(d.id));
- return head('phuket','Your journeys','My Trips') + `<section class="wrap"><h2>Booking requests</h2>${list.map(b => `<div class="box item"><div><h3>${find(b.d).name}</h3>${esc(b.ref)} · ${esc(b.depart)} to ${esc(b.back)} · ${esc(b.t)} traveller(s) · <b>${money(b.total)}</b></div><button class="btn line" data-cancel="${esc(b.ref)}">Cancel</button></div>`).join('') || '<p>No requests yet.</p>'}
- <h2 style="margin-top:3rem">Saved destinations</h2><div class="grid">${saved.map(card).join('') || '<p>Tap the heart on a destination to save it.</p>'}</div></section>`;
-}
-
-const contact = () => head('zermatt','Say hello','Contact Us') + `<section class="wrap narrow"><form id="contactForm" novalidate><label>Name<input name="name"></label><label>Email<input name="email" type="email"></label><label>Message<textarea name="message" rows="5"></textarea></label><p class="error" role="status"></p><button class="btn sun">Send message</button></form></section>`;
-
-function reveal() {
- const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }));
- document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
-}
-
-function particles() {
- const canvas = $('canvas');
- if (!window.THREE || !canvas || innerWidth < 900 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
- let r;
- try { r = new THREE.WebGLRenderer({canvas, alpha:true}); } catch { return; }
- r.setSize(canvas.clientWidth, canvas.clientHeight, false);
- const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, canvas.clientWidth / canvas.clientHeight, .1, 50);
- cam.position.z = 5;
- const geo = new THREE.BufferGeometry();
- geo.setAttribute('position', new THREE.BufferAttribute(Float32Array.from({length:900}, () => (Math.random()-.5)*10), 3));
- const mat = new THREE.PointsMaterial({color:0xffd2a1, size:.025}), pts = new THREE.Points(geo, mat);
- scene.add(pts);
- (function loop() {
-  if (!canvas.isConnected) { geo.dispose(); mat.dispose(); r.dispose(); return; }
-  pts.rotation.y += .0006; r.render(scene, cam); requestAnimationFrame(loop);
- })();
-}
-
-function route() {
- const [path, query] = (location.hash.slice(2) || '').split('?'), q = new URLSearchParams(query);
- const pages = {'':home, discover:home, destinations, place, experiences, about, booking:startBooking, trips, contact};
- if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(t => t.kill());
- $('header').classList.remove('open');
- $('#app').innerHTML = (pages[path] || home)(q);
- scrollTo({top:0, behavior:'instant'});
- if ($('#heroBg')) { setHero(0); particles(); }
- if (path === 'destinations') { filter(q); $('#search').oninput = $('#sort').onchange = () => filter(q); }
- if (path === 'booking') drawBooking();
- reveal();
- if (window.gsap && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-  gsap.from('.hero h1', {y:80, opacity:0, duration:1.1, ease:'power3.out'});
-  if (window.ScrollTrigger) {
-   gsap.registerPlugin(ScrollTrigger);
-   gsap.to('.hero .bg:not(#heroBg)', {yPercent:8, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
-   if ($('#copy')) gsap.to('#copy', {y:-60, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
-  }
- }
- if (path === 'discover') setTimeout(() => $('#discover').scrollIntoView(), 100);
-}
-
-document.addEventListener('click', e => {
- const t = e.target.closest('[data-hero],[data-save],[data-zoom],[data-back],[data-cancel],#burger,#zoom,header a');
- if (!t) return;
- const {hero, save:id, zoom, cancel} = t.dataset;
- if (t.id === 'burger') $('header').classList.toggle('open');
- else if (t.id === 'zoom') t.style.display = 'none';
- else if (t.tagName === 'A') { $('header').classList.remove('open'); if (t.hash === location.hash) route(); }
- else if (hero !== undefined) setHero(Number(hero));
- else if (id) {
-  const s = load('saved'), on = !s.includes(id);
-  save('saved', on ? [...s, id] : s.filter(x => x !== id));
-  t.textContent = on ? '♥' : '♡';
- }
- else if (zoom) { $('#zoom').style.backgroundImage = `url('${url(zoom)}')`; $('#zoom').style.display = 'block'; }
- else if (cancel) { if (confirm('Cancel this request?')) { save('trips', load('trips').filter(b => b.ref !== cancel)); route(); } }
- else { step--; drawBooking(); }
-});
-
-document.addEventListener('input', e => {
- if (!e.target.closest('#bookForm')) return;
- const {name, value} = e.target;
- B[name] = value;
- if (name === 'd') { B.back = addDays(B.depart || iso(new Date()), find(value).nights); drawBooking(); }
- else if ($('#total')) $('#total').textContent = 'Estimated total: ' + money(calc().total);
-});
-
-document.addEventListener('submit', e => {
- e.preventDefault();
- if (e.target.id === 'bookForm') return submitBooking();
- const f = Object.fromEntries(new FormData(e.target)), out = $('.error');
- if (f.name.trim().length < 2) return out.textContent = 'Enter your name.';
- if (!/^\S+@\S+\.\S+$/.test(f.email)) return out.textContent = 'Enter a valid email.';
- if (f.message.trim().length < 10) return out.textContent = 'Write at least 10 characters.';
- save('messages', [...load('messages'), f]);
- e.target.reset();
- out.textContent = 'Saved in this browser. This demo does not send messages.';
-});
-
-document.addEventListener('pointermove', e => {
- const c = e.target.closest('.card.in');
- document.querySelectorAll('.card.in').forEach(x => { if (x !== c) x.style.transform = ''; });
- if (!c || e.pointerType !== 'mouse') return;
- const r = c.getBoundingClientRect();
- c.style.transform = `perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*8}deg)`;
-});
-
-addEventListener('scroll', () => $('header').classList.toggle('solid', scrollY > 40));
-addEventListener('hashchange', route);
-route();
-</script>
-</body>
-</html>
+const scenes=[...document.querySelectorAll('.screen-scene')], dots=[...document.querySelectorAll('.scene-indicator button')];let current=0,timer;
+function showScene(i){current=(i+scenes.length)%scenes.length;scenes.forEach((s,n)=>s.classList.toggle('active',n===current));dots.forEach((d,n)=>d.classList.toggle('active',n===current));}
+function play(){clearInterval(timer);timer=setInterval(()=>showScene(current+1),4200)}
+dots.forEach((d,i)=>d.addEventListener('click',()=>{showScene(i);play()}));
+document.querySelectorAll('a[href="#destinations"],a[href="#experiences"],a[href="#about"]').forEach(a=>a.addEventListener('click',()=>{clearInterval(timer)}));
+play();
+const modal=document.getElementById('booking');
+document.querySelectorAll('a[href="#book"],#book').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();modal.classList.add('show')}));
+document.querySelector('.close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('bookingMsg').textContent='Thank you — your enquiry is ready. This demo does not send or store personal details.';e.target.reset()});
+</script></body></html>
