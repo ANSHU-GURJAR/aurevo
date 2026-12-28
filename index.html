@@ -20,30 +20,36 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 3
 .btn{display:inline-block;border:1px solid transparent;border-radius:99px;padding:.7rem 1.4rem;font:800 .8rem Manrope,sans-serif;background:#111;color:#fff;cursor:pointer;transition:.3s}
 .btn:hover{transform:translateY(-2px)}.orange{background:#ff5a1f;color:#fff}.line{background:none;color:inherit;border-color:currentColor}
 
-#story{height:800vh;position:relative}
+#story{height:900vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#c9c9c9}
-.scene{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform,opacity}
+.scene{position:absolute;inset:0;will-change:transform,opacity}
 .gray{filter:grayscale(1)}
+.back{position:absolute;inset:-5%;filter:blur(28px) brightness(.9)}
+.back svg,.front svg,.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.front{position:absolute;top:0;left:62%;height:100%;aspect-ratio:404/425;transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+.front svg{-webkit-mask:radial-gradient(ellipse 42% 15% at 10% 3%,#0000 85%,#000 100%);mask:radial-gradient(ellipse 42% 15% at 10% 3%,#0000 85%,#000 100%)}
 #headline{position:absolute;left:5vw;top:22%;z-index:3}
-#headline h1{font:800 clamp(3.8rem,10vw,9rem)/.9 Manrope,sans-serif;letter-spacing:-.06em;margin-bottom:2rem;text-shadow:0 0 30px #fff9}
+#headline h1{font:800 clamp(3.6rem,9vw,8.5rem)/.9 Manrope,sans-serif;letter-spacing:-.06em;margin-bottom:2rem;text-shadow:0 0 30px #fff}
+#headline p{max-width:22rem;margin-bottom:1.2rem;font-weight:600;text-shadow:0 0 12px #fff}
 #headline i{color:#ff5a1f;font-style:normal}
-#card{position:absolute;z-index:4;left:2vw;top:50%;width:min(320px,88vw);padding:1.6rem;border-radius:1.4rem;background:#fffd;box-shadow:0 20px 50px #0005;transform:translate(-120%,-50%);opacity:0;transition:.6s cubic-bezier(.2,.8,.2,1)}
-#card.show{transform:translate(0,-50%);opacity:1}
-#card h3{font:800 2.8rem Manrope,sans-serif;letter-spacing:-.04em}#card .price{font:800 2rem Manrope,sans-serif;margin:.6rem 0}
-#card .btn{width:100%;text-align:center}
+#card{position:absolute;z-index:4;left:2vw;top:50%;width:min(320px,88vw);padding:1.6rem;border-radius:1.4rem;background:#fffd;box-shadow:0 20px 50px #0005;transform:translate(-120%,-50%);opacity:0;pointer-events:none;transition:.6s cubic-bezier(.2,.8,.2,1)}
+#card.show{transform:translate(0,-50%);opacity:1;pointer-events:auto}
+#card h3{font:800 2.6rem/1.1 Manrope,sans-serif;letter-spacing:-.04em}#card .price{font:800 2rem Manrope,sans-serif;margin:.4rem 0}
+#card .btn{width:100%;text-align:center;margin:.3rem 0}
 .thumbs{position:absolute;z-index:4;right:2vw;top:50%;transform:translateY(-50%);display:grid;gap:.8rem}
 .thumb{width:8.5rem;border:2px solid transparent;border-radius:.9rem;background:#0008;color:#fff;padding:.25rem;cursor:pointer;font:600 .75rem Manrope;transition:.3s}
 .thumb.on{border-color:#ff5a1f;transform:translateX(-8px)}.thumb .ph{height:4.8rem;border-radius:.7rem}
 .foot{position:absolute;z-index:4;bottom:1.2rem;font:600 .75rem Manrope;background:#0007;color:#fff;border:0;border-radius:99px;padding:.6rem 1rem;cursor:pointer}
 #hint{left:2vw}#sound{right:2vw}
-#fly{position:absolute;z-index:5;width:64px;pointer-events:none;left:0;top:0}
+#fly{position:absolute;z-index:5;width:64px;pointer-events:none;left:0;top:0;transition:opacity .4s}
 #fly g{animation:flap .22s ease-in-out infinite alternate;transform-origin:50px 40px}
 @keyframes flap{to{transform:scaleX(.35)}}
 
+.ph{position:relative;overflow:hidden}
 .hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;padding:8rem 5vw 3rem;color:#fff;overflow:hidden}
-.hero>.ph{position:absolute;inset:0;animation:zoom 1.6s ease}.hero>div:not(.ph){position:relative;text-shadow:0 2px 20px #0009}
+.hero>.ph{position:absolute;inset:0;animation:zoom 1.6s ease}
+.hero>.copy{position:relative;text-shadow:0 2px 20px #000,0 0 6px #000a}
 @keyframes zoom{from{transform:scale(1.15)}}
-.ph{background-size:cover;background-position:center}
 .wrap{max-width:1200px;margin:auto;padding:5rem 5vw}.narrow{max-width:760px}
 .grid{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 .card{position:relative;background:#fff;border-radius:1.5rem;overflow:hidden;box-shadow:0 12px 35px #0001;transition:transform .2s}
@@ -60,15 +66,17 @@ label{display:block;margin-bottom:1rem}
 input,select,textarea{width:100%;padding:.85rem;border:1px solid #e4d5bd;border-radius:.7rem;font:inherit;background:#fff;color:#111}
 .error{color:#b3261e;margin:.8rem 0}
 .reveal{opacity:0;transform:translateY(45px);transition:.8s}.reveal.in{opacity:1;transform:none}
-#zoom{position:fixed;inset:0;z-index:30;background:#000e center/contain no-repeat;display:none}
+#zoom{position:fixed;inset:0;z-index:30;background:#000e;display:none;place-items:center;cursor:zoom-out}
+#zoom .ph{width:min(92vw,85vh);aspect-ratio:1}
 footer{text-align:center;padding:3rem 5vw}
 @media(max-width:900px){
  #burger{display:block}.links{display:none}
  header.open nav{flex-wrap:wrap}header.open .links{display:flex;flex-direction:column;width:100%}
- #headline{top:16%}
- #card{top:auto;bottom:4.5rem;left:6vw;transform:translateY(130%)}#card.show{transform:none}#card h3{font-size:2rem}
+ #headline{top:12%}
+ #card{top:auto;bottom:4.5rem;left:6vw;transform:translateY(130%);padding:1rem}#card.show{transform:none}#card h3{font-size:1.8rem}
  .thumbs{top:5rem;transform:none;right:1rem}.thumb{width:5rem}.thumb .ph{height:3rem}
 }
+@media(max-aspect-ratio:1/1){.front{top:auto;bottom:0;left:0;width:100%;height:auto;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -83,17 +91,28 @@ footer{text-align:center;padding:3rem 5vw}
 <footer class="dark"><p class="logo">AUREVO</p><p>Out of Office. Into Extraordinary.</p><p><small>Demo website. Prices and bookings are illustrative.</small></p></footer>
 
 <script>
-const PHOTOS = {}; // chaho to yahan online photo link daalo: {phuket:'https://...'}
-const url = k => PHOTOS[k] || `images/${k}.jpg`;
-const G = {
- office:'repeating-linear-gradient(90deg,#fff0 0 110px,#fff8 110px 170px) top/100% 18% no-repeat,linear-gradient(#ddd,#999)',
- phuket:'linear-gradient(#69c9ee 0 45%,#14a3a8 45% 68%,#f1d9a7 68%)',
- zermatt:'linear-gradient(160deg,#1d2f4f,#b9cbe0 50%,#6b3f27 75%)',
- maldives:'linear-gradient(#f6a35c,#ffd9a0 45%,#1fb5b5 45%,#0b5f7a)'
+// ---------- PHOTOS (grid.png se) ----------
+const GRID = 'grid.png';
+const CELLS = {office:[0,0],surprise:[1,0],beach:[2,0],phuket:[0,1],zermatt:[1,1],jump:[2,1],splash:[0,2],maldives:[1,2],final:[2,2]};
+const ALIAS = {'maldives-2':'splash','maldives-3':'jump','phuket-2':'beach',about:'beach',discover:'beach',exp:'splash','exp-island':'maldives','exp-beach':'phuket','exp-mountain':'zermatt','exp-romantic':'maldives','exp-adventure':'jump','exp-city':'office'};
+const art = (k, top = 42, fit = 'xMidYMin slice') => {
+ const cell = CELLS[ALIAS[k] || k];
+ if (!cell) return '';
+ const [c, r] = cell;
+ return `<svg viewBox="${c*409} ${[0,431,861][r]+top} 404 ${425-top}" preserveAspectRatio="${fit}"><image href="${GRID}" width="1222" height="1287" preserveAspectRatio="none"/></svg>`;
 };
-const bg = (k, g) => `background:url('${url(k)}') center/cover,${g || G[k] || 'linear-gradient(160deg,#0d5c75,#3c8c97 55%,#e8793a)'}`;
-const ph = (k, cls = '') => `<div class="ph ${cls}" style="${bg(k, G[k.split('-')[0]])}"></div>`;
+const G = {
+ office:'linear-gradient(#ddd,#999)',
+ phuket:'linear-gradient(#69c9ee 45%,#14a3a8 45% 68%,#f1d9a7 68%)',
+ zermatt:'linear-gradient(160deg,#1d2f4f,#b9cbe0 50%,#6b3f27 75%)',
+ maldives:'linear-gradient(#f6a35c,#ffd9a0 45%,#1fb5b5 45%,#0b5f7a)',
+ santorini:'linear-gradient(#2b6cb0 45%,#fff 45% 70%,#c9764a 70%)',
+ bali:'linear-gradient(160deg,#9bd3c0,#2f6b45 60%,#14361f)'
+};
+const DEF = 'linear-gradient(160deg,#0d5c75,#3c8c97 55%,#e8793a)';
+const ph = (k, cls = '') => `<div class="ph ${cls}" style="background:${G[k.split('-')[0]] || DEF}">${art(k)}</div>`;
 
+// ---------- DATA ----------
 const D = [
  ['maldives','Maldives','Indian Ocean',3450,7,'island beach romantic','November to April','Overwater villas above clear lagoons.'],
  ['phuket','Phuket','Thailand',1290,6,'beach adventure','November to April','Limestone bays, warm water and vivid food.'],
@@ -119,8 +138,9 @@ const P = [
 ];
 const X = [['island','Private Island Escapes'],['beach','Luxury Beach Resorts'],['mountain','Mountain Retreats'],['romantic','Romantic Getaways'],['adventure','Adventure Holidays'],['city','Premium City Experiences']];
 // Scroll story: [photo, fallback, destination]
-const S = [['office','office'],['surprise','office'],['beach','phuket'],['phuket','phuket','phuket'],['zermatt','zermatt','zermatt'],['jump','maldives'],['splash','maldives'],['maldives','maldives','maldives']];
+const S = [['office','office'],['surprise','office'],['beach','phuket'],['phuket','phuket','phuket'],['zermatt','zermatt','zermatt'],['jump','maldives'],['splash','maldives'],['maldives','maldives','maldives'],['final','final']];
 
+// ---------- HELPERS ----------
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const clamp = n => Math.min(1, Math.max(0, n));
@@ -133,16 +153,16 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-$
 const addDays = (s, n) => { const d = new Date(s + 'T00:00'); d.setDate(d.getDate() + n); return iso(d); };
 const find = id => D.find(d => d.id === id) || D[0];
 
+// ---------- PAGES ----------
 const card = d => `<article class="card reveal"><button class="heart" data-save="${d.id}" aria-label="Save">${load('saved').includes(d.id) ? '♥' : '♡'}</button>
  <a href="#/place?d=${d.id}">${ph(d.id)}<div class="body"><small>${d.country} · ${d.nights} nights</small><h3>${d.name}</h3><p>${d.short}</p>
  <div class="row" style="justify-content:space-between;align-items:center"><span>From <b>${money(d.price)}</b></span><span class="btn">Explore</span></div></div></a></article>`;
-const head = (img, eye, title, extra = '') => `<section class="hero">${ph(img)}<div><small>${eye}</small><h1>${title}</h1>${extra}</div></section>`;
-
+const head = (img, eye, title, extra = '') => `<section class="hero">${ph(img)}<div class="copy"><small>${eye}</small><h1>${title}</h1>${extra}</div></section>`;
 const butterfly = `<svg id="fly" viewBox="0 0 100 80"><g><path fill="#ff6a1a" stroke="#111" stroke-width="3" d="M49 38C35 0 2 2 6 22s20 22 43 18C20 45 18 70 33 72s17-22 17-30c0 8 2 32 17 30s13-27-16-32c23 4 39 2 43-18S65 0 51 38z"/></g><path stroke="#111" stroke-width="4" stroke-linecap="round" d="M50 28v32"/></svg>`;
 
 const home = () => `<section id="story"><div class="stage">
- ${S.map(([k,g]) => `<div class="scene ${g === 'office' ? 'gray' : ''}" style="${bg(k, G[g])}"></div>`).join('')}
- <div id="headline"><h1>Out of<br>office<i>.</i></h1><p style="max-width:22rem;margin-bottom:1.2rem">Escape the ordinary. Discover extraordinary places and unforgettable experiences.</p><a class="btn orange" href="#/destinations">Explore Destinations →</a> <a class="btn" href="#/booking">Plan Your Escape</a></div>
+ ${S.map(([k,g]) => `<div class="scene ${g === 'office' ? 'gray' : ''}" style="background:${G[g] || DEF}"><div class="back">${art(k, 42, 'xMidYMid slice')}</div><div class="front">${art(k, 0, 'xMidYMid meet')}</div></div>`).join('')}
+ <div id="headline"><h1>Out of<br>office<i>.</i></h1><p>Escape the ordinary. Discover extraordinary places and unforgettable experiences.</p><a class="btn orange" href="#/destinations">Explore Destinations →</a> <a class="btn" href="#/booking">Plan Your Escape</a></div>
  <div id="card"></div>
  <div class="thumbs">${S.map(([,,id], i) => id ? `<button class="thumb" data-jump="${i}">${ph(id)}${find(id).name}</button>` : '').join('')}</div>
  ${butterfly}
@@ -150,65 +170,16 @@ const home = () => `<section id="story"><div class="stage">
  </div></section>
  <section class="wrap" id="discover"><h2>Where will you vanish to?</h2><div class="grid">${D.slice(0,6).map(card).join('')}</div></section>
  <section class="dark"><div class="wrap"><h2>Choose your extraordinary</h2>${X.map(([t,n]) => `<a class="item" href="#/destinations?type=${t}"><h3>${n}</h3><span>→</span></a>`).join('')}</div></section>
- <section class="wrap"><h2>Travel Beyond Expectations.</h2><p>AUREVO brings extraordinary destinations, unforgettable experiences and exceptional journeys together.</p><div class="row"><a class="btn" href="#/about">Our story</a></div></section>`;
-
-let shown = -1;
-function update() {
- const story = $('#story');
- if (!story) { $('header').classList.remove('light'); $('header').classList.toggle('solid', scrollY > 40); return; }
- const max = story.offsetHeight - innerHeight;
- const p = clamp(-story.getBoundingClientRect().top / max) * (S.length - 1);
- $$('.scene').forEach((el, i) => {
-  const t = i ? clamp((p - i + .75) / .6) : 1;
-  el.style.opacity = i === 2 ? (t ? 1 : 0) : t;
-  if (i === 2) el.style.clipPath = `circle(${t * 150}% at 68% 35%)`;
-  el.style.transform = `scale(${1.2 - .12 * t + .05 * clamp(p - i)}) translate(var(--mx,0px),var(--my,0px))`;
- });
- const h = $('#headline');
- h.style.opacity = clamp(1 - p * 1.6);
- h.style.transform = `translateY(${-p * 120}px)`;
- h.style.pointerEvents = p > .4 ? 'none' : '';
- const i = Math.round(p), id = S[i][2];
- if (i !== shown) {
-  shown = i;
-  const c = $('#card');
-  c.classList.toggle('show', !!id);
-  if (id) { const d = find(id); c.innerHTML = `<small>📍 ${d.country}</small><h3>${d.name}.</h3><p>${d.nights} nights · All-inclusive demo</p><p>From</p><p class="price">${money(d.price)} <small>per person</small></p><a class="btn orange" href="#/booking?d=${d.id}">Book ${d.name} →</a><p><a href="#/place?d=${d.id}"><u>View details</u></a></p>`; }
-  $$('.thumb').forEach(t => t.classList.toggle('on', S[t.dataset.jump][2] === id));
- }
- const fly = $('#fly'), w = innerWidth, hgt = innerHeight;
- fly.style.transform = `translate(${w * (.62 + .2 * Math.sin(p * 1.7))}px,${hgt * (.28 + .16 * Math.cos(p * 2.3))}px) rotate(${Math.sin(p * 3) * 25}deg) scale(${1 + .5 * Math.sin(p * 2) ** 2})`;
- const past = story.getBoundingClientRect().bottom < 80;
- $('header').classList.toggle('light', !past && p < 1.4);
- $('header').classList.toggle('solid', past);
-}
-const jump = i => { const s = $('#story'); scrollTo({top: s.offsetTop + (s.offsetHeight - innerHeight) * Math.min(i, S.length - 1) / (S.length - 1), behavior:'smooth'}); };
-
-let audio;
-function toggleSound() {
- if (!audio) {
-  audio = new (window.AudioContext || window.webkitAudioContext)();
-  const buf = audio.createBuffer(1, audio.sampleRate * 4, audio.sampleRate);
-  buf.getChannelData(0).forEach((_, i, a) => a[i] = (Math.random() * 2 - 1) * (.5 - .4 * Math.cos(i / a.length * 2 * Math.PI)));
-  const src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
-  src.buffer = buf; src.loop = true; f.frequency.value = 500; g.gain.value = .25;
-  src.connect(f); f.connect(g); g.connect(audio.destination); src.start();
-  $('#sound').textContent = '♪ Sound on';
- } else {
-  const on = audio.state !== 'running';
-  on ? audio.resume() : audio.suspend();
-  $('#sound').textContent = '♪ Sound ' + (on ? 'on' : 'off');
- }
-}
+ <section class="wrap split"><div class="reveal">${ph('about','wide')}</div><div class="reveal"><h2>Travel Beyond Expectations.</h2><p>AUREVO brings extraordinary destinations, unforgettable experiences and exceptional journeys together.</p><div class="row"><a class="btn" href="#/about">Our story</a></div></div></section>`;
 
 function destinations(q) {
  const type = q.get('type') || 'all';
- return head('santorini','Discover','Destinations') + `<section class="wrap"><div class="row">${[['all','All'],...X].map(([t,n]) => `<a class="btn ${t === type ? '' : 'line'}" href="#/destinations?type=${t}">${n}</a>`).join('')}</div>
+ return head('discover','Discover','Destinations') + `<section class="wrap"><div class="row">${[['all','All'],...X].map(([t,n]) => `<a class="btn ${t === type ? '' : 'line'}" href="#/destinations?type=${t}">${n}</a>`).join('')}</div>
  <div class="row"><input id="search" placeholder="Search destination or country"><select id="sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select></div><div class="grid" id="list"></div></section>`;
 }
 function filter(q) {
  const type = q.get('type') || 'all', s = $('#search').value.toLowerCase(), o = Number($('#sort').value);
- const list = D.filter(d => (type === 'all' || d.tags.includes(type)) && (d.name + d.country).toLowerCase().includes(s)).sort((a,b) => o * (a.price - b.price));
+ const list = D.filter(d => (type === 'all' || d.tags.includes(type)) && (d.name + ' ' + d.country).toLowerCase().includes(s)).sort((a,b) => o * (a.price - b.price));
  $('#list').innerHTML = list.map(card).join('') || '<p>No journeys match.</p>';
  reveal();
 }
@@ -220,9 +191,10 @@ function place(q) {
  <section class="wrap"><h2>Travel packages</h2><div class="grid">${P.map(p => `<div class="box"><h3>${p.name}</h3><p>${p.perks}</p><p class="row"><b>${money(d.price*p.rate)}</b> per traveller</p><a class="btn" href="#/booking?d=${d.id}&p=${p.id}">Select</a></div>`).join('')}</div></section>
  <section class="wrap"><h2>Gallery</h2><div class="grid">${g.map(k => `<div data-zoom="${k}" style="cursor:zoom-in">${ph(k,'wide')}</div>`).join('')}</div></section>`;
 }
-const experiences = () => head('bali','Curated by AUREVO','Experiences') + `<section class="wrap">${X.map(([t,n]) => `<div class="split reveal">${ph('exp-'+t,'wide')}<div><h2>${n}</h2><a class="btn" href="#/destinations?type=${t}">See journeys</a></div></div>`).join('')}</section>`;
-const about = () => head('about','About AUREVO','Travel Beyond Expectations.') + `<section class="wrap"><h2>AUREVO brings extraordinary destinations, unforgettable experiences and exceptional journeys together. Discover a world designed for those who seek something beyond ordinary travel.</h2><div class="split">${ph('switzerland','wide reveal')}${ph('maldives-2','wide reveal')}</div><a class="btn orange" href="#/booking">Plan Your Escape</a></section>`;
+const experiences = () => head('exp','Curated by AUREVO','Experiences') + `<section class="wrap">${X.map(([t,n]) => `<div class="split reveal">${ph('exp-'+t,'wide')}<div><h2>${n}</h2><a class="btn" href="#/destinations?type=${t}">See journeys</a></div></div>`).join('')}</section>`;
+const about = () => head('about','About AUREVO','Travel Beyond Expectations.') + `<section class="wrap"><h2>AUREVO brings extraordinary destinations, unforgettable experiences and exceptional journeys together. Discover a world designed for those who seek something beyond ordinary travel.</h2><div class="split">${ph('zermatt','wide reveal')}${ph('maldives-2','wide reveal')}</div><a class="btn orange" href="#/booking">Plan Your Escape</a></section>`;
 
+// ---------- BOOKING ----------
 let B, step, ref;
 const calc = () => {
  const d = find(B.d), p = P.find(x => x.id === B.p) || P[1];
@@ -266,6 +238,60 @@ function trips() {
 }
 const contact = () => head('zermatt','Say hello','Contact Us') + `<section class="wrap narrow"><form id="contactForm" novalidate><label>Name<input name="name"></label><label>Email<input name="email" type="email"></label><label>Message<textarea name="message" rows="5"></textarea></label><p class="error" role="status"></p><button class="btn orange">Send message</button></form></section>`;
 
+// ---------- SCROLL ANIMATION ----------
+let shown = -1;
+function update() {
+ const story = $('#story');
+ if (!story) { $('header').classList.remove('light'); $('header').classList.toggle('solid', scrollY > 40); return; }
+ const max = story.offsetHeight - innerHeight;
+ const p = clamp(-story.getBoundingClientRect().top / max) * (S.length - 1);
+ $$('.scene').forEach((el, i) => {
+  const t = i ? clamp((p - i + .75) / .6) : 1;
+  el.style.opacity = i === 2 ? (t ? 1 : 0) : t;
+  if (i === 2) el.style.clipPath = `circle(${t * 150}% at 68% 35%)`;
+  el.style.transform = `scale(${1.15 - .12 * t + .05 * clamp(p - i)}) translate(var(--mx,0px),var(--my,0px))`;
+ });
+ const h = $('#headline');
+ h.style.opacity = clamp(1 - p * 1.6);
+ h.style.transform = `translateY(${-p * 120}px)`;
+ h.style.visibility = p > .65 ? 'hidden' : '';
+ const i = Math.round(p), id = S[i][2];
+ if (i !== shown) {
+  shown = i;
+  const c = $('#card'), last = i === S.length - 1;
+  c.classList.toggle('show', !!id || last);
+  if (id) { const d = find(id); c.innerHTML = `<small>📍 ${d.country}</small><h3>${d.name}.</h3><p>${d.nights} nights · Demo package</p><p>From</p><p class="price">${money(d.price)} <small>per person</small></p><a class="btn orange" href="#/booking?d=${d.id}">Book ${d.name} →</a><p><a href="#/place?d=${d.id}"><u>View details</u></a></p>`; }
+  if (last) c.innerHTML = `<h3>Your turn.</h3><p>Stop dreaming from your desk.</p><a class="btn orange" href="#/booking">Plan Your Escape →</a>`;
+  $$('.thumb').forEach(t => t.classList.toggle('on', S[t.dataset.jump][2] === id));
+ }
+ const fly = $('#fly');
+ fly.style.opacity = [0,1,2,8].includes(i) ? 0 : 1;   // in photos mein butterfly pehle se hai
+ fly.style.transform = `translate(${innerWidth * (.62 + .2 * Math.sin(p * 1.7))}px,${innerHeight * (.28 + .16 * Math.cos(p * 2.3))}px) rotate(${Math.sin(p * 3) * 25}deg)`;
+ const past = story.getBoundingClientRect().bottom < 80;
+ $('header').classList.toggle('light', !past && p < 1.4);
+ $('header').classList.toggle('solid', past);
+}
+const jump = i => { const s = $('#story'); scrollTo({top: s.offsetTop + (s.offsetHeight - innerHeight) * Math.min(i, S.length - 1) / (S.length - 1), behavior:'smooth'}); };
+
+let audio;
+function toggleSound() {
+ if (!audio) {
+  audio = new (window.AudioContext || window.webkitAudioContext)();
+  const buf = audio.createBuffer(1, audio.sampleRate * 4, audio.sampleRate);
+  const a = buf.getChannelData(0);
+  for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 2 - 1) * (.5 - .4 * Math.cos(i / a.length * 2 * Math.PI));
+  const src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+  src.buffer = buf; src.loop = true; f.frequency.value = 500; g.gain.value = .25;
+  src.connect(f); f.connect(g); g.connect(audio.destination); src.start();
+  $('#sound').textContent = '♪ Sound on';
+ } else {
+  const on = audio.state !== 'running';
+  on ? audio.resume() : audio.suspend();
+  $('#sound').textContent = '♪ Sound ' + (on ? 'on' : 'off');
+ }
+}
+
+// ---------- ROUTER AND EVENTS ----------
 function reveal() {
  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }));
  $$('.reveal:not(.in)').forEach(el => io.observe(el));
@@ -294,7 +320,7 @@ document.addEventListener('click', e => {
  else if (j !== undefined) jump(Number(j));
  else if ('next' in t.dataset) jump(shown + 1);
  else if (id) { const s = load('saved'), on = !s.includes(id); save('saved', on ? [...s, id] : s.filter(x => x !== id)); t.textContent = on ? '♥' : '♡'; }
- else if (zoom) { $('#zoom').style.backgroundImage = `url('${url(zoom)}')`; $('#zoom').style.display = 'block'; }
+ else if (zoom) { $('#zoom').innerHTML = ph(zoom); $('#zoom').style.display = 'grid'; }
  else if (cancel) { if (confirm('Cancel this request?')) { save('trips', load('trips').filter(b => b.ref !== cancel)); route(); } }
  else { step--; drawBooking(); }
 });
