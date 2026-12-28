@@ -357,5 +357,28 @@ addEventListener('resize', update);
 addEventListener('hashchange', route);
 route();
 </script>
+ <script>
+(() => {
+  const btn = document.createElement('label');
+  btn.textContent = '📷 Grid photo chunein';
+  btn.style.cssText = 'position:fixed;bottom:4.5rem;left:50%;transform:translateX(-50%);z-index:50;background:#ff5a1f;color:#fff;padding:1rem 1.6rem;border-radius:99px;font-weight:800;cursor:pointer;white-space:nowrap';
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.hidden = true;
+  btn.append(input);
+  document.body.append(btn);
+
+  let src;
+  const apply = () => src && document.querySelectorAll('svg image').forEach(i => i.setAttribute('href', src));
+  new MutationObserver(apply).observe(document.body, {childList: true, subtree: true});
+  input.onchange = () => {
+    if (!input.files[0]) return;
+    src = URL.createObjectURL(input.files[0]);
+    apply();
+    btn.remove();
+  };
+})();
+</script>
 </body>
 </html>
